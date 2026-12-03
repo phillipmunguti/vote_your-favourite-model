@@ -1,0 +1,184 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Model Profile - Vote254</title>
+<style>
+  *{margin:0;padding:0;box-sizing:border-box;font-family:Arial,sans-serif}
+  body{background:#FFF5F8;color:#222}
+  header{background:#6A1B9A;color:white;padding:15px 20px;display:flex;justify-content:space-between;align-items:center;position:sticky;top:0;z-index:10}
+  header b{font-size:22px}
+  header b span{color:#FF80AB}
+  header a{color:white;text-decoration:none;font-size:14px;background:#EC407A;padding:8px 14px;border-radius:20px;font-weight:bold}
+  .wrap{max-width:700px;margin:20px auto;padding:0 15px 30px}
+  .back{color:#6A1B9A;text-decoration:none;font-weight:bold;font-size:14px}
+  .card{background:white;border-radius:18px;overflow:hidden;box-shadow:0 8px 25px rgba(106,27,154,0.12);margin-top:12px}
+  .card img{width:100%;height:1600px;object-fit:cover;background:#FCE4EC;display:block}
+  .info{padding:25px;text-align:center}
+  .info h1{font-size:28px;color:#4A148C}
+  .info p{color:#888;margin:8px 0}
+  .badge{display:inline-block;background:#FCE4EC;color:#AD1457;padding:6px 14px;border-radius:20px;font-size:13px;font-weight:bold;margin:8px 0}
+  .votes-box{background:#FFF5F8;border:1px solid #F8BBD0;border-radius:12px;padding:15px;margin:18px 0}
+  .votes-box b{font-size:28px;color:#AD1457}
+  .vote-btn{background:linear-gradient(135deg,#6A1B9A,#EC407A);color:white;border:none;padding:15px;width:100%;border-radius:12px;font-size:18px;font-weight:bold;cursor:pointer}
+  .share-btn{background:white;color:#6A1B9A;border:2px solid #6A1B9A;padding:12px;width:100%;border-radius:12px;font-size:15px;font-weight:bold;cursor:pointer;margin-top:10px}
+  .about{background:white;border-radius:15px;padding:22px;margin-top:15px}
+  .about h3{color:#6A1B9A;margin-bottom:8px}
+  .about p{color:#555;line-height:1.6;font-size:15px}
+  footer{background:#4A148C;color:white;text-align:center;padding:18px;font-size:14px;margin-top:10px}
+
+  /* POPUP */
+  .overlay{display:none;position:fixed;top:0;left:0;width:100%;height:100%;background:rgba(0,0,0,0.6);z-index:99;justify-content:center;align-items:flex-end}
+  .overlay.show{display:flex}
+  .popup{background:white;width:100%;max-width:500px;border-radius:20px 20px 0 0;padding:22px;padding-bottom:30px;max-height:90vh;overflow-y:auto}
+  .popup h2{color:#4A148C;text-align:center;font-size:20px}
+  .popup .sub{text-align:center;color:#888;font-size:13px;margin:6px 0 15px}
+  .close{float:right;font-size:22px;cursor:pointer;color:#999}
+  .bundles{display:grid;grid-template-columns:1fr 1fr 1fr;gap:10px;margin:12px 0}
+  .bundle{border:2px solid #F8BBD0;border-radius:12px;padding:12px 5px;text-align:center;cursor:pointer;background:#FFF5F8}
+  .bundle.selected{border-color:#6A1B9A;background:#6A1B9A;color:white}
+  .bundle.selected small{color:#FFC1D9}
+  .bundle b{font-size:16px;display:block}
+  .bundle small{color:#AD1457;font-weight:bold;font-size:12px}
+  .bundle span{font-size:12px;color:#888}
+  .bundle.selected span{color:#FFC1D9}
+  .bundle.hot{position:relative;border-color:#EC407A}
+  .hot-tag{position:absolute;top:-9px;left:50%;transform:translateX(-50%);background:#EC407A;color:white;font-size:10px;padding:2px 8px;border-radius:10px}
+  .custom-box{margin:12px 0}
+  .custom-box label{font-size:14px;font-weight:bold;color:#4A148C}
+  .custom-box input{width:100%;padding:13px;border:1.5px solid #F8BBD0;border-radius:10px;font-size:16px;margin-top:6px;outline:none}
+  .custom-box input:focus{border-color:#EC407A}
+  .pay-btn{background:linear-gradient(135deg,#6A1B9A,#EC407A);color:white;border:none;padding:15px;width:100%;border-radius:12px;font-size:16px;font-weight:bold;cursor:pointer;margin-top:10px}
+  .total{text-align:center;background:#FFF5F8;padding:12px;border-radius:10px;margin-top:12px;font-weight:bold;color:#4A148C}
+  .total span{color:#EC407A}
+  @media(max-width:600px){.card img{height:300px}.bundles{grid-template-columns:1fr 1fr}}
+</style>
+</head>
+<body>
+
+<header><b>VOTE<span>254</span></b><a href="index.html">Vote Now</a></header>
+
+<div class="wrap">
+  <a href="index.html" class="back">← Back to All Models</a>
+  <div class="card">
+    <img id="photo" src="" alt="Model Photo">
+    <div class="info">
+      <h1 id="name">Loading...</h1>
+      <p id="location">...</p>
+      <span class="badge" id="category">Model</span>
+      <div class="votes-box"><b id="votes">0</b><p>Total Votes</p></div>
+      <button class="vote-btn" onclick="openVote()">❤️ VOTE NOW</button>
+      <button class="share-btn" onclick="shareModel()">Share This Model ↗</button>
+    </div>
+  </div>
+  <div class="about"><h3>About</h3><p id="bio">Loading...</p></div>
+</div>
+
+<!-- VOTE POPUP -->
+<div class="overlay" id="overlay" onclick="if(event.target==this) closeVote()">
+  <div class="popup">
+    <span class="close" onclick="closeVote()">×</span>
+    <h2>Vote for <span id="popupName">Model</span></h2>
+    <p class="sub">1 KSH = 1 Vote • Pay with M-PESA</p>
+
+    <p style="font-weight:bold;font-size:14px">Choose Votes:</p>
+    <div class="bundles" id="bundles"></div>
+
+    <div class="custom-box">
+      <label>Or Enter Custom Amount (KSH):</label>
+      <input type="number" id="customAmount" placeholder="e.g. 25 = 25 votes" min="1" max="1000" oninput="setCustom(this.value)">
+      <p style="font-size:12px;color:#888;margin-top:5px">Min 1 KSH • Max 1000 KSH</p>
+    </div>
+
+    <div class="custom-box">
+      <label>M-PESA Phone Number:</label>
+      <input type="text" id="phone" placeholder="0712345678" maxlength="10"></input>
+    </div>
+
+    <div class="total">You will pay: <span id="totalPay">KSH 10</span> = <span id="totalVotes">10 Votes</span></div>
+    <button class="pay-btn" onclick="payNow()">Pay with M-PESA →</button>
+    <p style="text-align:center;font-size:12px;color:#888;margin-top:10px">You will receive an M-PESA prompt on your phone</p>
+  </div>
+</div>
+
+<footer>© 2026 Vote254 • Powered by Young Achievers</footer>
+
+<script>
+  let models = [
+    { id: 1, name: "Precious Olum", category: "Model", location: "Nairobi", votes: 0, photo: "img/IMG-20261203-WA0001.jpg", bio: "Precious is a young model from Nairobi with a passion for fashion and community empowerment." },
+    { id: 2, name: "Brian Kiprop", category: "Model", location: "Eldoret", votes: 0, photo: "https://via.placeholder.com/600x400?text=Brian+Kiprop", bio: "Brian is a rising model from Eldoret. He loves runway and photography." },
+    { id: 3, name: "Amina Hassan", category: "Model", location: "Mombasa", votes: 0, photo: "https://via.placeholder.com/600x400?text=Amina+Hassan", bio: "Amina is a talented model from Mombasa, known for elegance and confidence." },
+  ];
+
+  let params = new URLSearchParams(window.location.search);
+  let id = parseInt(params.get("id")) || 1;
+  let m = models.find(x => x.id === id) || models[0];
+
+  document.getElementById("photo").src = m.photo;
+  document.getElementById("name").textContent = m.name;
+  document.getElementById("popupName").textContent = m.name;
+  document.getElementById("location").textContent = m.location + " • Young Achievers 2026";
+  document.getElementById("category").textContent = m.category;
+  document.getElementById("bio").textContent = m.bio;
+  document.getElementById("votes").textContent = m.votes.toLocaleString();
+
+  // VOTE BUNDLES - 1 KSH = 1 VOTE
+  let bundles = [1, 10, 20, 50, 100, 200, 500, 1000];
+  let selected = 10; // default selected
+
+  function renderBundles(){
+    let html = "";
+    bundles.forEach(amount => {
+      let isHot = amount === 100 ? '<div class="hot-tag">POPULAR</div>' : '';
+      let cls = amount === selected ? 'bundle selected' : 'bundle hot';
+      if(amount===100) cls = amount===selected ? 'bundle selected hot' : 'bundle hot';
+      html += `<div class="${cls}" onclick="selectBundle(${amount})">${isHot}<b>${amount} Votes</b><small>KSH ${amount}</small><br><span>1 KSH = 1 Vote</span></div>`;
+    });
+    document.getElementById("bundles").innerHTML = html;
+    updateTotal();
+  }
+
+  function selectBundle(amount){
+    selected = amount;
+    document.getElementById("customAmount").value = "";
+    renderBundles();
+  }
+
+  function setCustom(val){
+    val = parseInt(val);
+    if(val >= 1 && val <= 1000){
+      selected = val;
+      renderBundles();
+    }
+  }
+
+  function updateTotal(){
+    document.getElementById("totalPay").textContent = "KSH " + selected;
+    document.getElementById("totalVotes").textContent = selected + " Votes";
+  }
+
+  function openVote(){ document.getElementById("overlay").classList.add("show"); renderBundles(); }
+  function closeVote(){ document.getElementById("overlay").classList.remove("show"); }
+
+  function payNow(){
+    let phone = document.getElementById("phone").value.trim();
+    if(phone.length !== 10 || isNaN(phone)){
+      alert("Please enter a valid 10-digit M-PESA number e.g. 0712345678");
+      return;
+    }
+    if(selected < 1 || selected > 1000){
+      alert("Amount must be between 1 and 1000 KSH");
+      return;
+    }
+    // Add votes (for demo - real site will add after M-PESA confirms)
+    m.votes += selected;
+    document.getElementById("votes").textContent = m.votes.toLocaleString();
+    alert("Success! 🎉\n\nYou voted " + selected + " votes for " + m.name + "\nAmount: KSH " + selected + "\nPhone: " + phone + "\n\nCheck your phone for M-PESA prompt.");
+    closeVote();
+  }
+
+  function shareModel(){ alert("Share link:\nVote for " + m.name + " at Vote254"); }
+</script>
+</body>
+</html>
